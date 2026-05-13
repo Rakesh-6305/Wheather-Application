@@ -1,0 +1,34 @@
+from tkinter import *
+from PIL  import Image,ImageTk
+root=Tk()
+root.title('Weather APP')
+import requests
+import json
+def get_data(event):
+    city=user.get()
+    API_URL="https://api.openweathermap.org/data/2.5/weather?q="+city+"&appid=003da33b59d01689a7e171acf4d7976c"
+    resp=requests.get(API_URL)
+  
+    if resp.status_code==200:
+        data=resp.json()
+        
+        Temperature=round(data['main']['temp']-273.15,2)
+        pressure=data['main']['pressure']
+        humidity=data['main']['humidity']
+        wind=data['wind']['speed']
+        condition=data['weather'][0]['main']
+        print(Temperature,pressure,humidity,wind,condition)
+        output='Temperature:'+str(Temperature)+'C'+'\n'+'Pressure:'+str(pressure)+'hpa'+'\n'+'Humidity:'+str(humidity)+'%'+'\n'+'Wind:'+str(wind)+'m/s'+'\n'+'Condition:'+condition
+        print(output)
+        label.config(text=output)
+        
+    else:
+        print("error")
+        label.config(text='City not found')
+#print(get_data())
+user=Entry(root,width=30,justify=CENTER,bg='orange',font=('times',20,'bold'))
+user.grid(row=0,column=0)
+user.bind("<Return>",get_data)
+label=Label(root,width=26,bg='gray',font=('times',20,'bold'))
+label.grid(row=2,column=0)
+root.mainloop()
